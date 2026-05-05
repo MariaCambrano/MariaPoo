@@ -5,7 +5,6 @@ class Usuario{
         this.#nomuser=nomuser;
         this.#password=password;
     }
-
     #validarPassword(contrasenia){
         return this.#password=contrasenia.length>=4;
     }
