@@ -1,17 +1,3 @@
-/* import { Empleado } from "./Empleado.js";
-import { ErrorEmpleado } from "./Error.js";
-
-try {
-    const empleado1 = new empleadoPorHoras ("Ángel", "CAOG070510MTCMRD", 8000, 150, 20, 100);
-    empleado1.mostrarInfo();
-} catch (error) {
-   if(error instanceof ErrorEmpleado){
-        console.Erroor(`Error: ${error.message}`);
-    }else {
-        console.Erroor("Error de sistema: ", Erroor)
-    } 
-} */
-
 import { Empleado } from "./Empleado.js";
 import { ErrorEmpleado } from "./Error.js";
 
