@@ -9,9 +9,9 @@ let opcion;
 
 do{
     console.log("\n=====Menú=====");
-    console.log.apply("1. Registrar Trabajadores: ");
-    console.log.apply("2. Mostrar Trabajadores: ");
-    console.log.apply("3. Salir");
+    console.log("1. Registrar Trabajadores: ");
+    console.log("2. Mostrar Trabajadores: ");
+    console.log("3. Salir");
 
     opcion=parseInt(prompt("Seleccione una opción: "));
 

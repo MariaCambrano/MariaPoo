@@ -53,7 +53,7 @@ calcularDescuento(){
 }
 
 calcularSueldoFinal(){
-    return this.calcularSueldoBruto - this.calcularDescuento()
+    return this.calcularSueldoBruto() - this.calcularDescuento()
 }
 
 }
