@@ -1,3 +1,5 @@
+
+//Clase error//
 class Erroor extends Error {
   constructor(message) {
     super(message);
@@ -6,7 +8,10 @@ class Erroor extends Error {
   }
 }
 
+//Clase padre---//
 class Empleado {
+
+  //---Atributos privados---//
     #nombre;
     #rfc;
     #sueldoBase;
@@ -16,6 +21,8 @@ class Empleado {
 
     constructor(nombre, rfc, sueldoBase, pagoPorHoraExtra, horasExtrasPorMes, tipo){
 
+
+      //---Validaciones de errores---
         if(!nombre || nombre.length<3) throw new Erroor("El nombre no puede estar vacío");
         if (!rfc || rfc.length <12) throw new Erroor("El RFC debe tener al menos 12 caracteres");
         if(typeof sueldoBase !== "number" || sueldoBase <= 0)throw new Erroor("Sueldo base inválido");
@@ -31,10 +38,14 @@ class Empleado {
         this.#tipo = tipo;
     }
 
+
+    //---Acceder a los atributos privados---
   get nombre() { return this.#nombre; }
   get rfc() { return this.#rfc; }
   get sueldoBase() { return this.#sueldoBase; }
 
+
+  //---Modificar atributos privados---//
   set nombre(nuevoNombre) {
     if (!nuevoNombre) throw new Erroor("El nombre no puede estar vacío vacío");
     this.#nombre = nuevoNombre;
@@ -50,6 +61,8 @@ class Empleado {
     this.#sueldoBase=cantidad;
   }
 
+
+  //---Métodos---//
   calHorasExtras(){
     return this.#horasExtrasPorMes * this.#pagoPorHoraExtra;
   }
@@ -83,6 +96,8 @@ class Empleado {
       }
 }
 
+
+//---Subclasess----
 class empleadoPorHoras extends Empleado{
     #horasTrabajadas;
     #pagoPorHora;
@@ -135,7 +150,7 @@ class empleadoTiempoCompleto extends Empleado{
     console.log(`Bono mensual: $${this.#bonoMensual}`);
 }
 }
-
+ //--- "TRY-CATCH"-------Capturar errores sin romper el programa-------
 try {
   const emp1 = new empleadoPorHoras("Deysi Orosco", "OOMD8609259y", 5000, 100, 10, 40, 300);
   emp1.nombre = "Juanita";
